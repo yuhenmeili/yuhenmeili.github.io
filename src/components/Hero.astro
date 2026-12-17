@@ -13,7 +13,9 @@ const base = import.meta.env.BASE_URL;
     <p class="hero-description">
       Computer graphics is mathematics that learned to shine — every frame a quiet
       symphony of geometry, light and motion. From Vulkan renderers and TAA to digital
-      twins and vehicle HMI, I build real-time worlds that turn equations into living images.
+      twins and <a href="https://github.com/yuhenmeili/MorrowUI">MorrowUI</a> — my
+      open-source vehicle HMI engine — I build real-time worlds that turn equations
+      into living images.
     </p>
     <div class="hero-buttons">
       <a href={`${base}videos/`} class="btn btn-primary">
@@ -106,6 +108,18 @@ const base = import.meta.env.BASE_URL;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .hero-description a {
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(59, 130, 246, 0.55);
+    transition: border-color 0.2s ease;
+  }
+
+  .hero-description a:hover {
+    border-bottom-style: solid;
+    border-color: var(--color-primary);
   }
 
   .hero-buttons {

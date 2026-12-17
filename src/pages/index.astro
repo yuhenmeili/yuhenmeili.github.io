@@ -16,6 +16,32 @@ const recentPosts = allBlogPosts
 <BaseLayout title="MORROW — Real-time Graphics & Engine Developer">
   <Navigation />
   <Hero />
+
+  <section class="open-source">
+    <div class="container">
+      <a
+        class="oss-card"
+        href="https://github.com/yuhenmeili/MorrowUI"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="oss-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+          </svg>
+        </div>
+        <div class="oss-body">
+          <p class="oss-kicker">Open Source</p>
+          <h2 class="oss-title">MorrowUI <span class="oss-arrow">↗</span></h2>
+          <p class="oss-desc">
+            开源车载 HMI 引擎：组件化界面、动效与粒子系统。源码与文档均在 GitHub，欢迎 Star 与共建。
+          </p>
+        </div>
+        <span class="oss-cta">github.com/yuhenmeili/MorrowUI</span>
+      </a>
+    </div>
+  </section>
+
   <Skills />
 
   <section class="recent-posts">
@@ -47,6 +73,97 @@ const recentPosts = allBlogPosts
 </BaseLayout>
 
 <style>
+  .open-source {
+    padding: 2rem 2rem 0;
+    position: relative;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .oss-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 2.25rem;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .oss-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.18);
+  }
+
+  .oss-icon {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 1rem;
+    color: var(--color-text);
+  }
+
+  .oss-body {
+    min-width: 0;
+  }
+
+  .oss-kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 0.375rem;
+  }
+
+  .oss-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .oss-arrow {
+    color: var(--color-primary);
+    font-size: 0.75em;
+    margin-left: 0.25rem;
+  }
+
+  .oss-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text-dim);
+  }
+
+  .oss-cta {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-dim);
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .oss-card:hover .oss-cta {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
   .recent-posts {
     padding: 6rem 2rem 8rem;
     position: relative;
@@ -120,6 +237,21 @@ const recentPosts = allBlogPosts
   }
 
   @media (max-width: 768px) {
+    .open-source {
+      padding: 1.5rem 1.5rem 0;
+    }
+
+    .oss-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem;
+    }
+
+    .oss-cta {
+      display: none;
+    }
+
     .recent-posts {
       padding: 4rem 1.5rem 6rem;
     }
